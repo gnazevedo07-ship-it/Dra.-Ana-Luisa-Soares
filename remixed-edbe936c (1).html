@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dra. Ana Luísa Soares — Clinical Psychologist</title>
+<meta name="description" content="Psychotherapy for emotional clarity, regulation and grounded decision-making. Porto, Portugal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:300;src:local('Palatino Linotype'),local('Palatino'),local('Book Antiqua'),local('Georgia')}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:300 400;src:local('Palatino Linotype Italic'),local('Palatino-Italic'),local('Georgia Italic'),local('Georgia')}
+@font-face{font-family:'Jost';font-style:normal;font-weight:200 500;src:local('Helvetica Neue'),local('Segoe UI'),local('Arial'),local('-apple-system')}
+</style>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:#0C1A2C;--bg2:#0A1521;--dark:#060C17;
+  --ink:#E8EAEC;--mid:#B8BEC2;--soft:rgba(232,234,236,.45);
+  --rule:rgba(232,234,236,.10);--ruled:rgba(232,234,236,.18);
+  --acc:#8A95A2;
+  --s:'Cormorant Garamond',Georgia,serif;
+  --b:'Jost',system-ui,sans-serif;
+}
+
+html{scroll-behavior:smooth;font-size:16px;-webkit-text-size-adjust:100%}
+
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:var(--b);font-weight:300;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;margin:0;line-height:1.6;
+}
+
+::selection{background:rgba(138,149,162,.2)}
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:rgba(138,149,162,.35);border-radius:2px}
+
+/* ── PAGE SWITCH ── */
+.page{display:none}
+.page.active{display:block}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:16px 20px;
+  display:flex;justify-content:space-between;align-items:center;
+  transition:background .4s ease,border-color .4s ease;
+  border-bottom:1px solid transparent;
+}
+nav.on{
+  background:rgba(12,26,44,.97);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-bottom-color:var(--rule);
+}
+.nav-brand{font-family:var(--s);font-size:16px;font-weight:400;font-style:italic;color:var(--ink);text-decoration:none}
+.nav-links{display:none}
+.nav-right{display:flex;align-items:center;gap:12px}
+
+/* Language switcher */
+.lang-sw{
+  display:flex;align-items:center;gap:0;
+  border:1px solid rgba(232,234,236,.18);
+  border-radius:1px;overflow:hidden;
+}
+.lang-sw button{
+  background:none;border:none;cursor:pointer;
+  font-family:var(--b);font-size:8px;font-weight:400;
+  letter-spacing:.16em;text-transform:uppercase;
+  color:rgba(232,234,236,.4);
+  padding:7px 11px;
+  transition:all .2s;
+  line-height:1;
+}
+.lang-sw button:first-child{border-right:1px solid rgba(232,234,236,.18)}
+.lang-sw button.active{color:var(--ink);background:rgba(232,234,236,.08)}
+.lang-sw button:hover{color:var(--ink)}
+
+.nav-cta{
+  font-size:9px;font-weight:400;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--ink);text-decoration:none;
+  padding:10px 18px;border:1px solid var(--ruled);
+  transition:all .25s;white-space:nowrap;
+}
+.nav-cta:hover{background:var(--ink);color:var(--bg)}
+
+/* ── HERO ── */
+#hero-en,#hero-pt{
+  min-height:100vh;min-height:100svh;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:100px 24px 64px;
+}
+
+.tag{display:flex;align-items:center;gap:10px;margin-bottom:28px}
+.tag-ln{width:22px;height:1px;background:var(--acc);flex-shrink:0}
+.tag-tx{font-size:9px;font-weight:400;letter-spacing:.26em;text-transform:uppercase;color:var(--acc)}
+
+h1{font-family:var(--s);font-size:42px;font-weight:400;font-style:italic;color:var(--ink);line-height:1.05;margin-bottom:10px;font-feature-settings:"kern" 1,"liga" 1}
+.h1r{font-size:9px;font-weight:400;letter-spacing:.22em;text-transform:uppercase;color:var(--soft);margin-bottom:36px}
+.hero-hl{font-family:var(--s);font-size:21px;font-weight:300;line-height:1.55;color:var(--ink);margin-bottom:16px}
+.hero-sub{font-size:14px;font-weight:300;line-height:1.75;color:var(--mid);letter-spacing:.02em;margin-bottom:40px}
+.hero-actions{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+
+.btn-dark{
+  display:inline-block;padding:14px 32px;
+  font-family:var(--b);font-size:9px;font-weight:400;letter-spacing:.2em;text-transform:uppercase;
+  color:#0C1A2C;background:#E8EAEC;text-decoration:none;transition:background .25s;
+}
+.btn-dark:hover{background:#fff}
+.hero-note{font-size:10px;font-weight:300;letter-spacing:.1em;color:var(--soft)}
+
+/* Hero right panel */
+.hr2{
+  background:var(--bg2);border-left:1px solid var(--rule);
+  display:none;flex-direction:column;justify-content:center;align-items:center;
+  padding:140px 40px 100px;height:100%;
+}
+.hr2-in{display:flex;flex-direction:column;align-items:center;gap:24px;text-align:center}
+.mono{font-family:var(--s);font-size:90px;font-weight:300;font-style:italic;color:transparent;-webkit-text-stroke:1px rgba(232,234,236,.10);line-height:1;letter-spacing:-.04em}
+.hr2-rl{width:24px;height:1px;background:var(--ruled)}
+.hr2-q{font-family:var(--s);font-size:13px;font-weight:300;font-style:italic;color:var(--mid);line-height:1.65;max-width:200px}
+.hr2-d{font-size:7.5px;font-weight:300;letter-spacing:.2em;text-transform:uppercase;color:var(--soft);display:flex;flex-direction:column;gap:5px;align-items:center}
+
+/* ── DIVIDER ── */
+.fr{height:1px;background:linear-gradient(90deg,transparent,var(--ruled) 20%,var(--ruled) 80%,transparent);margin:0 24px;opacity:.5}
+
+/* ── INTRO ── */
+.sec-intro{padding:80px 24px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.iq{font-family:var(--s);font-size:22px;font-weight:300;font-style:italic;color:var(--ink);line-height:1.55;letter-spacing:.01em}
+
+/* ── SECTION LABELS ── */
+.eye{font-size:9px;font-weight:400;letter-spacing:.26em;text-transform:uppercase;color:var(--acc);display:block;margin-bottom:10px}
+.st{font-family:var(--s);font-size:28px;font-weight:400;font-style:italic;color:var(--ink);line-height:1.2;letter-spacing:.01em;margin-bottom:0}
+
+/* ── ABOUT ── */
+.sec-about{background:var(--bg2);padding:80px 24px}
+.about-label{margin-bottom:32px}
+.abd p{font-size:14px;font-weight:300;line-height:1.85;color:var(--mid);letter-spacing:.02em;margin-bottom:20px}
+.abd p:last-child{margin-bottom:0}
+.abd p.pull{font-family:var(--s);font-size:18px;font-weight:300;font-style:italic;color:var(--ink);line-height:1.6;padding-left:18px;border-left:2px solid rgba(232,234,236,.25)}
+
+/* ── CONTEXTS ── */
+.sec-contexts{background:var(--bg);padding:80px 24px}
+.ctx-head{margin-bottom:40px}
+.ctx-intro{font-size:14px;font-weight:300;line-height:1.75;color:var(--mid);letter-spacing:.02em;margin-top:16px}
+.ctx-list{display:flex;flex-direction:column}
+.ctx-row{padding:28px 0;border-top:1px solid var(--rule)}
+.ctx-row:last-child{border-bottom:1px solid var(--rule)}
+.ctx-n{font-family:var(--s);font-size:11px;font-weight:300;font-style:italic;color:var(--soft);display:block;margin-bottom:6px}
+.ctx-nm{font-family:var(--s);font-size:20px;font-weight:400;color:var(--mid);line-height:1.2;display:block;margin-bottom:8px}
+.ctx-ds{font-size:13px;font-weight:300;line-height:1.75;color:var(--soft);letter-spacing:.02em}
+
+/* ── FOCUS ── */
+.sec-focus{background:var(--bg2);padding:80px 24px}
+.focus-head{margin-bottom:36px}
+.focus-list{display:flex;flex-direction:column}
+.fi{display:flex;align-items:center;gap:18px;padding:18px 0;border-bottom:1px solid var(--rule)}
+.fi:first-child{border-top:1px solid var(--rule)}
+.fm{width:5px;height:5px;border-radius:50%;background:var(--acc);flex-shrink:0}
+.ft{font-size:15px;font-weight:300;color:var(--mid);letter-spacing:.01em}
+
+/* ── PROCESS ── */
+.sec-process{background:var(--bg);padding:80px 24px}
+.proc-head{margin-bottom:40px}
+.proc-blocks{display:flex;flex-direction:column;gap:36px}
+.pb{display:flex;flex-direction:column;gap:8px}
+.pk{font-size:9px;font-weight:400;letter-spacing:.24em;text-transform:uppercase;color:var(--acc)}
+.pv{font-family:var(--s);font-size:20px;font-weight:400;color:var(--ink);line-height:1.25}
+.pnt{font-family:var(--s);font-size:14px;font-weight:300;font-style:italic;line-height:1.72;color:var(--mid);padding-left:16px;border-left:1px solid rgba(232,234,236,.2)}
+
+/* ── CTA ── */
+.sec-cta{background:var(--dark);padding:100px 24px 90px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.cw{max-width:480px;width:100%;display:flex;flex-direction:column;align-items:center}
+.ce{font-size:9px;font-weight:400;letter-spacing:.28em;text-transform:uppercase;color:rgba(232,234,236,.22);margin-bottom:32px}
+.ch2{font-family:var(--s);font-size:38px;font-weight:300;font-style:italic;color:#E8EAEC;line-height:1.25;margin-bottom:14px}
+.c-support{font-family:var(--s);font-size:16px;font-weight:300;font-style:italic;line-height:1.65;color:rgba(232,234,236,.42);margin-bottom:48px}
+.c-sep{width:26px;height:1px;background:rgba(232,234,236,.14);margin-bottom:40px}
+.btn-wa-c{
+  display:block;width:100%;max-width:280px;padding:16px 32px;text-align:center;
+  font-family:var(--b);font-size:9px;font-weight:400;letter-spacing:.2em;text-transform:uppercase;
+  color:#060C17;background:#E8EAEC;text-decoration:none;transition:background .25s;
+  margin-bottom:18px;
+}
+.btn-wa-c:hover{background:#fff}
+.c-reassure{font-family:var(--s);font-size:13px;font-weight:300;font-style:italic;letter-spacing:.04em;color:rgba(232,234,236,.28)}
+
+/* ── FOOTER ── */
+footer{background:#060C17;padding:28px 24px;display:flex;flex-direction:column;align-items:center;gap:16px;border-top:1px solid rgba(232,234,236,.05);text-align:center}
+.fn{font-family:var(--s);font-size:15px;font-weight:400;font-style:italic;color:rgba(232,234,236,.32)}
+.fls{display:flex;gap:24px;list-style:none}
+.fls a{font-size:9px;font-weight:300;letter-spacing:.14em;text-transform:uppercase;color:rgba(232,234,236,.22);text-decoration:none;transition:color .2s}
+.fls a:hover{color:rgba(232,234,236,.55)}
+
+/* ── REVEAL ── */
+.r{opacity:1;transform:none}
+.js-ready .r{opacity:0;transform:translateY(12px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1)}
+.js-ready .r.on{opacity:1;transform:none}
+.js-ready .d1{transition-delay:.07s}
+.js-ready .d2{transition-delay:.14s}
+.js-ready .d3{transition-delay:.21s}
+.js-ready .d4{transition-delay:.28s}
+
+/* ── DESKTOP ── */
+@media(min-width:800px){
+  html{font-size:15px}
+  nav{padding:22px 56px}
+  nav.on{padding:15px 56px}
+  .nav-links{display:flex;gap:32px;list-style:none}
+  .nav-links a{font-size:8px;font-weight:400;letter-spacing:.22em;text-transform:uppercase;color:var(--soft);text-decoration:none;transition:color .2s}
+  .nav-links a:hover{color:var(--ink)}
+
+  #hero-en,#hero-pt{display:grid;grid-template-columns:1fr 360px;align-items:center;padding:0;min-height:100vh}
+  .hl{padding:140px 52px 100px 56px}
+  .hr2{display:flex!important}
+  h1{font-size:clamp(38px,4vw,54px)}
+  .hero-hl{font-size:clamp(18px,2vw,25px)}
+
+  .sec-intro{padding:120px 56px}
+  .iq{font-size:clamp(20px,2.4vw,30px);max-width:660px}
+
+  .sec-about{padding:110px 56px}
+  .ag-wrap{max-width:900px;margin:0 auto;display:grid;grid-template-columns:190px 1fr;gap:72px;align-items:start}
+  .about-label{position:sticky;top:110px;margin-bottom:0}
+  .st{font-size:clamp(24px,2.8vw,34px)}
+
+  .sec-contexts{padding:110px 56px}
+  .ch-wrap,.cl-wrap{max-width:900px;margin:0 auto}
+  .ctx-head{margin-bottom:56px}
+  .ctx-row{display:grid;grid-template-columns:240px 1fr;gap:52px;padding:36px 0}
+  .ctx-nm{font-size:20px}
+  .ctx-ds{margin-top:8px}
+
+  .sec-focus{padding:110px 56px}
+  .fg-wrap{max-width:900px;margin:0 auto;display:grid;grid-template-columns:190px 1fr;gap:72px;align-items:start}
+  .focus-head{position:sticky;top:110px;margin-bottom:0}
+
+  .sec-process{padding:110px 56px}
+  .pg-wrap{max-width:900px;margin:0 auto;display:grid;grid-template-columns:190px 1fr;gap:72px;align-items:start}
+  .proc-head{position:sticky;top:110px;margin-bottom:0}
+  .pv{font-size:20px}
+
+  .sec-cta{padding:150px 56px 130px}
+  .ch2{font-size:clamp(32px,4vw,46px)}
+  .btn-wa-c{width:auto;display:inline-block}
+
+  .fr{margin:0 56px}
+  footer{flex-direction:row;justify-content:space-between;padding:28px 56px;text-align:left}
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAV (shared) ── -->
+<nav id="nav">
+  <a href="#" class="nav-brand">Dra. Ana Luísa Soares</a>
+  <ul class="nav-links">
+    <li class="nl-en"><a href="#about">About</a></li>
+    <li class="nl-en"><a href="#contexts">Practice</a></li>
+    <li class="nl-en"><a href="#focus">Focus</a></li>
+    <li class="nl-en"><a href="#process">Sessions</a></li>
+    <li class="nl-pt" style="display:none"><a href="#sobre">Sobre</a></li>
+    <li class="nl-pt" style="display:none"><a href="#pratica">Prática</a></li>
+    <li class="nl-pt" style="display:none"><a href="#areas">Áreas</a></li>
+    <li class="nl-pt" style="display:none"><a href="#sessoes">Sessões</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="lang-sw">
+      <button id="btn-en" class="active" onclick="setLang('en')">EN</button>
+      <button id="btn-pt" onclick="setLang('pt')">PT</button>
+    </div>
+    <a id="nav-cta-en" href="https://wa.me/351914257570?text=Hello%2C%20I%20would%20like%20to%20schedule%20a%20session." target="_blank" rel="noopener" class="nav-cta">Book a Session</a>
+    <a id="nav-cta-pt" href="https://wa.me/351914257570?text=Ol%C3%A1%2C%20gostaria%20de%20marcar%20uma%20sess%C3%A3o." target="_blank" rel="noopener" class="nav-cta" style="display:none">Marcar Sessão</a>
+  </div>
+</nav>
+
+<!-- ════════════════════════════════════════
+     ENGLISH PAGE
+═════════════════════════════════════════ -->
+<div id="page-en" class="page active">
+
+<section id="hero-en">
+  <div class="hl">
+    <div class="tag"><span class="tag-ln"></span><span class="tag-tx">Clinical Psychologist</span></div>
+    <h1>Dra.&thinsp;Ana&thinsp;Luísa&thinsp;Soares</h1>
+    <p class="h1r">Psychotherapy for Emotional Clarity</p>
+    <h2 class="hero-hl">When you are functioning, but not feeling aligned — psychotherapy helps you understand, regulate and decide with clarity.</h2>
+    <p class="hero-sub">Psychotherapy for emotional clarity, regulation and grounded decision-making.</p>
+    <div class="hero-actions">
+      <a href="https://wa.me/351914257570?text=Hello%2C%20I%20would%20like%20to%20schedule%20a%20session." target="_blank" rel="noopener" class="btn-dark">Book a Session</a>
+      <span class="hero-note">Online and in-person sessions available</span>
+    </div>
+  </div>
+  <div class="hr2" aria-hidden="true">
+    <div class="hr2-in">
+      <div class="mono">ALS</div>
+      <div class="hr2-rl"></div>
+      <p class="hr2-q">"A more conscious relationship with oneself."</p>
+      <div class="hr2-d"><span>Porto, Portugal</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="fr"></div>
+
+<section class="sec-intro">
+  <p class="iq r">"If you feel that you are functioning, but not necessarily well — this may be the moment to pause, understand and reorganise."</p>
+</section>
+
+<div class="fr"></div>
+
+<section class="sec-about">
+  <div class="ag-wrap">
+    <div class="about-label r">
+      <span class="eye">About</span>
+      <h2 class="st">A practice built on understanding.</h2>
+    </div>
+    <div class="abd">
+      <p class="r d1">I am a clinical psychologist, with a practice focused on the deep understanding of emotional processes and relational patterns.</p>
+      <p class="r d2">I work with individuals who are used to functioning — deciding, responding, sustaining — but who feel the need to pause and reorganise internally.</p>
+      <p class="pull r d3">For me, psychotherapy is not only a space for relief.<br>It is a space for clarity, regulation and a more conscious relationship with oneself.</p>
+    </div>
+  </div>
+</section>
+
+<div class="fr"></div>
+
+<section class="sec-contexts">
+  <div class="ch-wrap">
+    <div class="ctx-head r">
+      <span class="eye">Psychotherapy &amp; Contexts of Work</span>
+      <h2 class="st">Where I work.</h2>
+      <p class="ctx-intro">My practice integrates clinical psychotherapy with an understanding of high-demand environments.</p>
+    </div>
+  </div>
+  <div class="cl-wrap">
+    <div class="ctx-list">
+      <div class="ctx-row r d1">
+        <div class="ctx-lft"><span class="ctx-n">01</span><span class="ctx-nm">Mental Health &amp; Psychotherapy</span></div>
+        <p class="ctx-ds">Clinical work focused on emotional regulation, identity and relational patterns.</p>
+      </div>
+      <div class="ctx-row r d2">
+        <div class="ctx-lft"><span class="ctx-n">02</span><span class="ctx-nm">Human Performance</span></div>
+        <p class="ctx-ds">Mental clarity and internal organisation in demanding moments.</p>
+      </div>
+      <div class="ctx-row r d3">
+        <div class="ctx-lft"><span class="ctx-n">03</span><span class="ctx-nm">High-Performance &amp; Leadership Environments</span></div>
+        <p class="ctx-ds">Psychological work in contexts of responsibility and sustained pressure.</p>
+      </div>
+      <div class="ctx-row r d4">
+        <div class="ctx-lft"><span class="ctx-n">04</span><span class="ctx-nm">Maritime Contexts</span></div>
+        <p class="ctx-ds">Clinical work adapted to maritime environments and therapeutic sailing experiences.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="fr"></div>
+
+<section class="sec-focus">
+  <div class="fg-wrap">
+    <div class="focus-head r">
+      <span class="eye">Areas of Focus</span>
+      <h2 class="st">What we work on together.</h2>
+    </div>
+    <div class="focus-list">
+      <div class="fi r d1"><span class="fm"></span><span class="ft">Anxiety and emotional regulation</span></div>
+      <div class="fi r d2"><span class="fm"></span><span class="ft">Relationship patterns and attachment</span></div>
+      <div class="fi r d3"><span class="fm"></span><span class="ft">Decision-making under pressure</span></div>
+      <div class="fi r d4"><span class="fm"></span><span class="ft">Life transitions and identity</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="fr"></div>
+
+<section class="sec-process">
+  <div class="pg-wrap">
+    <div class="proc-head r">
+      <span class="eye">How It Works</span>
+      <h2 class="st">The structure of a session.</h2>
+    </div>
+    <div class="proc-blocks">
+      <div class="pb r d1"><span class="pk">Format</span><p class="pv">Individual sessions, in person or online</p></div>
+      <div class="pb r d2"><span class="pk">Duration</span><p class="pv">50 minutes</p></div>
+      <div class="pb r d3"><span class="pk">First session</span><p class="pnt">The first session is focused on understanding your situation and defining a clear therapeutic direction.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec-cta">
+  <div class="cw r">
+    <p class="ce">Begin</p>
+    <h2 class="ch2">Let's begin.</h2>
+    <p class="c-support">A direct and confidential conversation, at your pace.</p>
+    <div class="c-sep"></div>
+    <a href="https://wa.me/351914257570?text=Hello%2C%20I%20would%20like%20to%20schedule%20a%20session." target="_blank" rel="noopener" class="btn-wa-c">Book a Session</a>
+    <p class="c-reassure">You don't need to have everything figured out to begin.</p>
+  </div>
+</section>
+
+<footer>
+  <span class="fn">Dra. Ana Luísa Soares</span>
+  <ul class="fls">
+    <li><a href="https://wa.me/351914257570?text=Hello%2C%20I%20would%20like%20to%20schedule%20a%20session." target="_blank" rel="noopener">WhatsApp</a></li>
+    <li><a href="https://linkedin.com/in/analsoares" target="_blank" rel="noopener">LinkedIn</a></li>
+  </ul>
+</footer>
+
+</div><!-- /page-en -->
+
+
+<!-- ════════════════════════════════════════
+     PORTUGUESE PAGE
+═════════════════════════════════════════ -->
+<div id="page-pt" class="page">
+
+<section id="hero-pt">
+  <div class="hl">
+    <div class="tag"><span class="tag-ln"></span><span class="tag-tx">Psicóloga Clínica</span></div>
+    <h1>Dra.&thinsp;Ana&thinsp;Luísa&thinsp;Soares</h1>
+    <p class="h1r">Psicoterapia para Clareza Emocional</p>
+    <h2 class="hero-hl">Quando está a funcionar, mas não se sente alinhado — a psicoterapia ajuda-o a compreender, regular e decidir com clareza.</h2>
+    <p class="hero-sub">Psicoterapia para clareza emocional, regulação e tomada de decisão fundamentada.</p>
+    <div class="hero-actions">
+      <a href="https://wa.me/351914257570?text=Ol%C3%A1%2C%20gostaria%20de%20marcar%20uma%20sess%C3%A3o." target="_blank" rel="noopener" class="btn-dark">Marcar Sessão</a>
+      <span class="hero-note">Sessões presenciais e online disponíveis</span>
+    </div>
+  </div>
+  <div class="hr2" aria-hidden="true">
+    <div class="hr2-in">
+      <div class="mono">ALS</div>
+      <div class="hr2-rl"></div>
+      <p class="hr2-q">"Uma relação mais consciente consigo próprio."</p>
+      <div class="hr2-d"><span>Porto, Portugal</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="fr"></div>
+
+<section class="sec-intro">
+  <p class="iq r">Quando está a funcionar, mas não se sente alinhado —</p>
+</section>
+
+<div class="fr"></div>
+
+<section id="sobre" class="sec-about">
+  <div class="ag-wrap">
+    <div class="about-label r">
+      <span class="eye">Sobre</span>
+      <h2 class="st">Uma prática orientada para a compreensão.</h2>
+    </div>
+    <div class="abd">
+      <p class="r d1">Sou psicóloga clínica, com prática orientada para o trabalho aprofundado do funcionamento emocional, dos padrões relacionais e dos processos internos.</p>
+      <p class="r d2">Acompanho pessoas que, apesar de funcionarem bem no exterior, procuram maior clareza, consistência emocional e alinhamento interno.</p>
+      <p class="pull r d3">Pode estar a cumprir, a responder, a avançar.<br>Por fora, tudo parece fazer sentido.<br>Mas internamente, algo não está no lugar.<br><br>A psicoterapia é um espaço para compreender o que está por trás disso — com clareza, profundidade e estrutura.<br><br>Um trabalho consistente, orientado para o seu funcionamento emocional, para que possa viver com maior alinhamento interno.</p>
+    </div>
+  </div>
+</section>
+
+<div class="fr"></div>
+
+<section id="pratica" class="sec-contexts">
+  <div class="ch-wrap">
+    <div class="ctx-head r">
+      <span class="eye">Psicoterapia &amp; Contextos de Trabalho</span>
+      <h2 class="st">Onde trabalho.</h2>
+      <p class="ctx-intro">A minha prática integra psicoterapia clínica com compreensão aprofundada de ambientes de alta exigência.</p>
+    </div>
+  </div>
+  <div class="cl-wrap">
+    <div class="ctx-list">
+      <div class="ctx-row r d1">
+        <div class="ctx-lft"><span class="ctx-n">01</span><span class="ctx-nm">Psicoterapia &amp; Saúde Mental</span></div>
+        <p class="ctx-ds">Trabalho clínico orientado para a regulação emocional, identidade e padrões relacionais.</p>
+      </div>
+      <div class="ctx-row r d2">
+        <div class="ctx-lft"><span class="ctx-n">02</span><span class="ctx-nm">Regulação Emocional</span></div>
+        <p class="ctx-ds">Clareza mental e organização interna em momentos de maior exigência.</p>
+      </div>
+      <div class="ctx-row r d3">
+        <div class="ctx-lft"><span class="ctx-n">03</span><span class="ctx-nm">Desenvolvimento Pessoal</span></div>
+        <p class="ctx-ds">Trabalho psicológico em contextos de responsabilidade, liderança e pressão sustentada.</p>
+      </div>
+      <div class="ctx-row r d4">
+        <div class="ctx-lft"><span class="ctx-n">04</span><span class="ctx-nm">Performance Emocional</span></div>
+        <p class="ctx-ds">Acompanhamento clínico adaptado a contextos marítimos e experiências terapêuticas em ambiente náutico.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="fr"></div>
+
+<section id="areas" class="sec-focus">
+  <div class="fg-wrap">
+    <div class="focus-head r">
+      <span class="eye">Áreas de Trabalho</span>
+      <h2 class="st">O que trabalhamos em conjunto.</h2>
+    </div>
+    <div class="focus-list">
+      <div class="fi r d1"><span class="fm"></span><span class="ft">Ansiedade e regulação emocional</span></div>
+      <div class="fi r d2"><span class="fm"></span><span class="ft">Padrões relacionais e vinculação</span></div>
+      <div class="fi r d3"><span class="fm"></span><span class="ft">Tomada de decisão sob pressão</span></div>
+      <div class="fi r d4"><span class="fm"></span><span class="ft">Transições de vida e identidade</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="fr"></div>
+
+<section id="sessoes" class="sec-process">
+  <div class="pg-wrap">
+    <div class="proc-head r">
+      <span class="eye">Como Funciona</span>
+      <h2 class="st">A estrutura de uma sessão.</h2>
+    </div>
+    <div class="proc-blocks">
+      <div class="pb r d1"><span class="pk">Formato</span><p class="pv">Sessões individuais, presenciais ou online</p></div>
+      <div class="pb r d2"><span class="pk">Duração</span><p class="pv">50 minutos</p></div>
+      <div class="pb r d3"><span class="pk">Primeira sessão</span><p class="pnt">A primeira sessão é dedicada a compreender a sua situação e a definir uma orientação terapêutica clara.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec-cta">
+  <div class="cw r">
+    <p class="ce">Começar</p>
+    <h2 class="ch2">Vamos começar.</h2>
+    <p class="c-support">Uma conversa directa e confidencial, ao seu ritmo.</p>
+    <div class="c-sep"></div>
+    <a href="https://wa.me/351914257570?text=Ol%C3%A1%2C%20gostaria%20de%20marcar%20uma%20sess%C3%A3o." target="_blank" rel="noopener" class="btn-wa-c">Marcar Sessão</a>
+    <p class="c-reassure">Não precisa de ter tudo resolvido para começar.</p>
+  </div>
+</section>
+
+<footer>
+  <span class="fn">Dra. Ana Luísa Soares</span>
+  <ul class="fls">
+    <li><a href="https://wa.me/351914257570?text=Ol%C3%A1%2C%20gostaria%20de%20marcar%20uma%20sess%C3%A3o." target="_blank" rel="noopener">WhatsApp</a></li>
+    <li><a href="https://linkedin.com/in/analsoares" target="_blank" rel="noopener">LinkedIn</a></li>
+  </ul>
+</footer>
+
+</div><!-- /page-pt -->
+
+
+<script>
+// ── LANGUAGE SWITCHER ──
+function setLang(lang){
+  // Pages
+  document.getElementById('page-en').classList.toggle('active', lang==='en');
+  document.getElementById('page-pt').classList.toggle('active', lang==='pt');
+
+  // Nav lang buttons
+  document.getElementById('btn-en').classList.toggle('active', lang==='en');
+  document.getElementById('btn-pt').classList.toggle('active', lang==='pt');
+
+  // Nav links
+  document.querySelectorAll('.nl-en').forEach(el => el.style.display = lang==='en' ? '' : 'none');
+  document.querySelectorAll('.nl-pt').forEach(el => el.style.display = lang==='pt' ? '' : 'none');
+
+  // Nav CTA
+  document.getElementById('nav-cta-en').style.display = lang==='en' ? '' : 'none';
+  document.getElementById('nav-cta-pt').style.display = lang==='pt' ? '' : 'none';
+
+  // html lang attr
+  document.documentElement.lang = lang;
+
+  // Scroll to top
+  window.scrollTo({top:0, behavior:'instant'});
+
+  // Re-observe reveals on new page
+  setupReveals();
+
+  // Re-run hr2 toggle
+  toggleHr2();
+}
+
+// ── HERO RIGHT PANEL ──
+function toggleHr2(){
+  document.querySelectorAll('.hr2').forEach(el => {
+    el.style.display = window.innerWidth >= 800 ? 'flex' : 'none';
+  });
+}
+toggleHr2();
+window.addEventListener('resize', toggleHr2);
+
+// ── REVEAL ──
+let revealObserver;
+function setupReveals(){
+  if(revealObserver) revealObserver.disconnect();
+  document.documentElement.classList.add('js-ready');
+  revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if(e.isIntersecting){ e.target.classList.add('on'); revealObserver.unobserve(e.target); }
+    });
+  }, { threshold:0.06, rootMargin:'0px 0px -40px 0px' });
+  // Only observe visible page
+  const activePage = document.querySelector('.page.active');
+  if(activePage) activePage.querySelectorAll('.r').forEach(el => revealObserver.observe(el));
+}
+setupReveals();
+
+// ── NAV SCROLL ──
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('on', window.scrollY > 40);
+}, { passive:true });
+
+// ── URL HASH ──
+// Support ?lang=pt or #pt
+const urlLang = new URLSearchParams(window.location.search).get('lang')
+  || (window.location.hash === '#pt' ? 'pt' : null);
+if(urlLang === 'pt') setLang('pt');
+</script>
+
+</body>
+</html>
